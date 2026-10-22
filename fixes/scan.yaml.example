@@ -1,0 +1,157 @@
+abmodel_chunk_strategy: false
+abmodel_chunks: 10
+abmodel_hsnp_n_tiles: 250
+abmodel_hsnp_tile_size: 100
+abmodel_n_cores: 16
+abmodel_refine_steps: 4
+abmodel_samples_per_step: 20000
+abmodel_use_fit: {}
+add_muts: null
+analysis: call_mutations
+analysis_uuid: da86da4f-ba04-434c-8c37-80f3573a932f
+analyze_indels: true
+analyze_mosaic_snvs: false
+analyze_snvs: true
+bam_map:
+  GRG_Ex3_NoTx_NoIAV_Bulk: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_NoTx_NoIAV_Bulk.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_5: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_5.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_6: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_6.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_7: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_7.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_8: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_8.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_5: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_5.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_6: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_6.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_7: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_7.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_8: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_8.bam
+bams: {}
+bulk_bam: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_NoTx_NoIAV_Bulk.bam
+bulk_sample: GRG_Ex3_NoTx_NoIAV_Bulk
+callable_regions: true
+chr_prefix: ''
+chrs:
+- chr1
+- chr2
+- chr3
+- chr4
+- chr5
+- chr6
+- chr7
+- chr8
+- chr9
+- chr10
+- chr11
+- chr12
+- chr13
+- chr14
+- chr15
+- chr16
+- chr17
+- chr18
+- chr19
+- chr20
+- chr21
+- chr22
+create_date: 2026-10-18 17:32 PDT
+create_time: 1792369920.862225
+creator: cgawad
+cross_sample_panel: null
+dbsnp: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/Homo_sapiens_assembly38.dbsnp138.vcf
+digest_depth_n_cores: 20
+eagle_genmap: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/genetic_map_hg38_withX.txt.gz
+eagle_refpanel:
+  chr1: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr1_GRCh38.genotypes.bcf
+  chr10: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr10_GRCh38.genotypes.bcf
+  chr11: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr11_GRCh38.genotypes.bcf
+  chr12: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr12_GRCh38.genotypes.bcf
+  chr13: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr13_GRCh38.genotypes.bcf
+  chr14: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr14_GRCh38.genotypes.bcf
+  chr15: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr15_GRCh38.genotypes.bcf
+  chr16: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr16_GRCh38.genotypes.bcf
+  chr17: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr17_GRCh38.genotypes.bcf
+  chr18: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr18_GRCh38.genotypes.bcf
+  chr19: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr19_GRCh38.genotypes.bcf
+  chr2: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr2_GRCh38.genotypes.bcf
+  chr20: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr20_GRCh38.genotypes.bcf
+  chr21: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr21_GRCh38.genotypes.bcf
+  chr22: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr22_GRCh38.genotypes.bcf
+  chr3: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr3_GRCh38.genotypes.bcf
+  chr4: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr4_GRCh38.genotypes.bcf
+  chr5: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr5_GRCh38.genotypes.bcf
+  chr6: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr6_GRCh38.genotypes.bcf
+  chr7: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr7_GRCh38.genotypes.bcf
+  chr8: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr8_GRCh38.genotypes.bcf
+  chr9: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chr9_GRCh38.genotypes.bcf
+  chrX: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/eagle_1000g_panel/chrX_GRCh38.genotypes.bcf
+gatk: gatk3_joint
+gatk_chunks: 22
+gatk_regions:
+- chr1
+- chr2
+- chr3
+- chr4
+- chr5
+- chr6
+- chr7
+- chr8
+- chr9
+- chr10
+- chr11
+- chr12
+- chr13
+- chr14
+- chr15
+- chr16
+- chr17
+- chr18
+- chr19
+- chr20
+- chr21
+- chr22
+gatk_vcf: /scratch/users/cgawad/groguexp3_scan2/gatk/hc_raw.mmq60.vcf
+genome: hg38
+genotype_n_cores: 20
+indel_max_bulk_alt: 0
+indel_max_bulk_mosaic_vaf: 0.3
+indel_min_bulk_dp: 11
+indel_min_sc_alt: 2
+indel_min_sc_dp: 10
+integrate_table_n_cores: 20
+is_started: false
+makepanel_metadata: null
+makepanel_n_cores: 20
+mimic_legacy: false
+min_base_quality_score: 20
+parsimony_phasing: false
+permtool_bedtools_genome_file: null
+permtool_callable_bed_n_cores: 20
+permtool_combine_permutations_n_cores: 20
+permtool_config_map: {}
+permtool_make_permutations_n_cores: 20
+permtool_matrix_map: {}
+permtool_muts: null
+permtool_n_permutations: 10000
+phaser: eagle
+ref: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/Homo_sapiens_assembly38.fasta
+resample_M: 20
+rescue_n_cores: 12
+rescue_target_fdr: 0.01
+sc_bams:
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_5: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_5.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_6: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_6.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_7: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_7.bam
+  GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_8: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_NoIAV_Bcell_sc3B_8.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_5: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_5.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_6: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_6.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_7: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_7.bam
+  GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_8: /oak/stanford/groups/cgawad/home/Cancer_Studies/Grogu/260302_b_precursor_flu_infxn/Results_matched_normal_260313_175207/secondary_analyses/alignment/GRG_Ex3_TELAML_PlusIAV_Bcell_sc6B_8.bam
+scan2_objects: {}
+scripts: /scratch/users/cgawad/groguexp3_scan2/scan2_scripts_patched
+shapeit_refpanel: null
+snakefile: /home/groups/cgawad/miniconda3/envs/update_scan2/lib/scan2/Snakefile
+snv_max_bulk_alt: 0
+snv_max_bulk_mosaic_vaf: 0.3
+snv_min_bulk_dp: 11
+snv_min_sc_alt: 2
+snv_min_sc_dp: 6
+target_fdr: 0.01
+snv_max_bulk_af: 1
+indel_max_bulk_af: 1

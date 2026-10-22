@@ -1,0 +1,4 @@
+#!/bin/bash
+export R_PROFILE_USER=$HOME/scan2_soe_Rprofile.R
+args=(); for a in "$@"; do [ "$a" = "--vanilla" ] && continue; args+=("$a"); done
+exec /home/groups/cgawad/miniconda3/envs/update_scan2/bin/Rscript --no-save --no-restore --no-site-file --no-environ "${args[@]}"

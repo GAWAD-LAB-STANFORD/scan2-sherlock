@@ -53,7 +53,7 @@ chrs:
 create_date: 2026-10-18 17:32 PDT
 create_time: 1792369920.862225
 creator: cgawad
-cross_sample_panel: null
+cross_sample_panel: null    # set to your panel.tab.gz for a valid INDEL burden; panel filters indels only, not SNVs (GOTCHAS.md #11)
 dbsnp: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/Homo_sapiens_assembly38.dbsnp138.vcf
 digest_depth_n_cores: 20
 eagle_genmap: /oak/stanford/groups/cgawad/Reference_Files/GATK_Resource_Bundle_hg38/genetic_map_hg38_withX.txt.gz
@@ -153,5 +153,5 @@ snv_min_bulk_dp: 11
 snv_min_sc_alt: 2
 snv_min_sc_dp: 6
 target_fdr: 0.01
-snv_max_bulk_af: 1
-indel_max_bulk_af: 1
+snv_max_bulk_af: 0    # 0, NOT the R fallback of 1: 1 invalidates the genome-wide burden (GOTCHAS.md #5)
+indel_max_bulk_af: 0

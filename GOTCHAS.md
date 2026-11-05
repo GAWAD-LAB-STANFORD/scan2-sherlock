@@ -92,16 +92,24 @@ grep the per-rule log, not the driver `.err`.)
 (not in its default dict, no CLI flag) while the **R package reads them** → `sfp$max.bulk.af` is `NULL` →
 `bulk.af <= NULL` is `logical(0)` → a length-0 RHS against N>0 rows → the data.table error. It is **not**
 indel-specific and not a per-chunk edge case; it is a python↔R version skew.
-**Fix.** Add the keys to `scan.yaml` with the R package's own hardcoded default (`max.bulk.af = 1`, i.e. rely
-on `max_bulk_alt = 0`, no extra AF filter):
+**Fix.** Add the keys to `scan.yaml` — set them to **`0`, not `1`** (see the warning below):
 ```yaml
-snv_max_bulk_af: 1
-indel_max_bulk_af: 1
+snv_max_bulk_af: 0
+indel_max_bulk_af: 0
 ```
 No R patch needed — it is a missing config value. The complete set of yaml keys the R side reads is exactly
 `{snv,indel}_{min_sc_alt,min_sc_dp,max_bulk_alt,max_bulk_af,min_bulk_dp}`; confirm all ten are present.
-**Verification.** `yaml::read_yaml()` returns 1 for both; `compute.static.filters` runs clean (0 "zero length"
-errors) and advances into `compute.fdr` / `call.mutations`.
+**Use 0, not the R fallback of 1.** The R method's own hardcoded fallback is `max.bulk.af = 1`, and adding the
+key as `1` clears the crash — but it then **invalidates the genome-wide mutation burden**. `compute.mutburden`
+sets `unsupported.filters <- (max.bulk.alt > 0 | max.bulk.af > 0)`, so a valid burden requires
+`max.bulk.af = 0`; with `1`, SCAN2's own `show()` prints `NA muts per genome (INVALID: static.filter.params)`.
+Setting it to `0` clears the crash **and** keeps the burden valid. Either value gives the **same PASS SNV
+calls**: `max_bulk_alt = 0` already binds, so `bulk.alt = 0 ⟹ bulk.af = 0` and the AF test is redundant at the
+call level — source-verified, and confirmed empirically (a repaired re-run with `0` reproduced the `1`-run's
+PASS SNV set to >99.8%, 14,097 of 14,112 shared sites, while the per-genome burden went from INVALID to valid).
+**Verification.** `yaml::read_yaml()` returns 0 for both; `compute.static.filters` runs clean (0 "zero length"
+errors) and advances into `compute.fdr` / `call.mutations`; SCAN2 `show()` then reports a finite per-genome
+burden instead of `NA (INVALID)`.
 **General rule.** When a SCAN2 R step dies on a `:=` "zero length but not NULL", first check for a `NULL`
 `static.filter.params` field = a `scan.yaml` key the python writer omitted; add it with the R default rather
 than patching R.
@@ -185,6 +193,67 @@ producing a valid `panel.tab.gz`.
 
 ---
 
+## 11. `cross_sample_panel` filters indels only, not SNVs (in this build)
+
+**Symptom.** You wire a cross-sample PTA artifact panel into `scan.yaml` expecting it to remove recurrent
+artifacts from the **SNV** calls, and the PASS SNV set does not change.
+**Root cause.** In this `scan2` build the panel columns (`unique.donors` / `unique.cells` / `max.out`) gate
+**indels only**. In `compute.static.filters`, `csf.test <- (muttype == "snv" | unique.donors <= 1 | max.out <= 2)`
+is **always TRUE for SNVs** (the `muttype == "snv"` disjunct short-circuits the panel terms), and `static.filter`
+ANDs `csf.test` in, so the panel never enters the SNV PASS decision — it only constrains indels.
+**Fix / expectation.** Still wire the panel (`cross_sample_panel: /path/panel.tab.gz`) — it is needed for a
+valid indel burden and indel calls — but do not expect it to touch SNVs. To cut recurrent SNV artifacts use
+depth, the FDR targets, or the signature-based `rescue` path, not the panel.
+**Verification.** Source read of `compute.static.filters` (above) + `call.mutations`; and a re-run that added
+the panel (and set `max_bulk_af=0`) left the PASS SNV set >99.8% identical (14,097 of 14,112 sites) while the
+indel calls and the genome-wide burden changed.
+
+---
+
+## 12. `--nolock` + two jobs on one run dir = silent concurrent-write corruption
+
+**Symptom.** None at launch — the danger is silent. Two SCAN2 invocations (e.g. an owners job and a cgawad
+resubmit) pointed at the **same** run dir while both pass `--nolock` interleave writes to shared targets
+(`integrated_table.tab.gz`, per-cell `scan2_object.rda`) with no snakemake lock to stop them.
+**Root cause.** `--nolock` is used here so a preempted+requeued job resumes without a stale-lock refusal, but it
+removes the only guard against two concurrent runs on one directory.
+**Fix.** Never run two jobs on one run dir at once. Before any resubmit (different partition, retune, etc.),
+confirm the previous job is gone: `squeue -j <oldjob>` empty **and** `sacct -j <oldjob>` terminal. One run dir,
+one live job.
+**Verification.** Convention, enforced by hand; there is no in-pipeline guard once `--nolock` is set.
+
+---
+
+## 13. `--cores` / node choice does not change the calls (determinism)
+
+**Symptom / question.** "If I move the run to a bigger/smaller node or change `--cores`, do the somatic calls
+change?" — No.
+**Root cause.** SCAN2 pins its work partition (chunk count) and RNG seeds (`future.seed`, serial `set.seed`),
+and `abmodel_n_cores` is config-pinned, so `--cores` / `--joblimit` / node size change only concurrency and
+wall-clock, not outputs. Matching `--cores` to a multiple of `abmodel_n_cores` (see #7) is a throughput choice,
+not a correctness one.
+**Lone caveat.** One abmodel hSNP `sample()` is unseeded, giving a **tiny** run-to-run wobble in the PASS set
+(observed >99.8% identical across reruns) — present in any rerun, independent of cores/node.
+**Verification.** Source read of the SCAN2 RNG/partition handling; two reruns at different core counts and on
+different partitions agreed to >99.8% of PASS sites.
+
+---
+
+## 14. "Done" means N objects + the DONE marker — and an SSH drop is not "job gone"
+
+**Symptom.** A watcher or script concludes a run finished (or failed) when it did not. Two traps: (a) counting
+`scan2_object.rda` files mid-write, and (b) an SSH/tunnel failure returning empty output that a `squeue` check
+misreads as "job no longer queued".
+**Fix.** Treat a run as complete only when **all N per-cell `scan2_object.rda` exist AND** the sbatch log shows
+the post-run marker (or `sacct -j <job> -X` shows `COMPLETED`). Treat it as failed only when `sacct` shows a
+terminal fail state — not when `squeue` is empty. In any remote watcher, probe connectivity first (e.g.
+`ssh -o BatchMode=yes host echo OK`); if the probe fails the state is **unknown — keep waiting**, never
+"stopped".
+**Verification.** A prior watcher emitted a false "stopped" when the authenticated tunnel dropped; the job was
+in fact `COMPLETED`. A connectivity probe + marker/`sacct` check removed the false terminal.
+
+---
+
 ## Quick triage table
 
 | error text / symptom | section |
@@ -198,3 +267,7 @@ producing a valid `panel.tab.gz`.
 | GVCFtyper `truncated file` despite `.tbi` | 8 |
 | `BadConstraints` / `QOSMaxCpuPerUserLimit` | 9 |
 | makepanel burning CPU despite `--gatk-vcf` | 10 |
+| panel wired but PASS SNVs unchanged | 11 |
+| two jobs on one run dir / `--nolock` | 12 |
+| "do cores/node change the calls?" | 13 |
+| watcher says done/stopped but it isn't | 14 |

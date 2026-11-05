@@ -49,14 +49,16 @@ History: 48393622 (JAVA_HOME unbound->dropped set -u) -> 48396369 (chromInfo, 38
 ALL cells at `compute.static.filters` with `max.bulk.af.test ... zero length but not NULL`.
 
 **Genotype fix (GOTCHAS.md #5):** the config writer never emits `*_max_bulk_af`, which the R package
-reads, so `sfp$max.bulk.af` was NULL. Add to `scan.yaml`:
+reads, so `sfp$max.bulk.af` was NULL. Add to `scan.yaml` — set them to **`0`, not `1`**:
 ```yaml
-snv_max_bulk_af: 1
-indel_max_bulk_af: 1
+snv_max_bulk_af: 0
+indel_max_bulk_af: 0
 ```
-(=the scan2 R default `max.bulk.af = 1`.) No R patch. Then re-run `04_scan2_run.sbatch` (abmodel fits
-are preserved; `--rerun-incomplete` resumes straight into the 8 genotype cells + final call_mutations).
-Confirmed: `compute.static.filters` runs clean afterward.
+Use `0`: the scan2 R fallback is `1` and clears the crash, but `1` makes `compute.mutburden` flag the
+genome-wide burden INVALID (`unsupported.filters = max.bulk.alt>0 | max.bulk.af>0`); `0` clears the crash,
+keeps the burden valid, and gives the same PASS SNV set (see GOTCHAS.md #5). No R patch. Then re-run
+`04_scan2_run.sbatch` (abmodel fits are preserved; `--rerun-incomplete` resumes straight into the 8 genotype
+cells + final call_mutations). Confirmed: `compute.static.filters` runs clean afterward.
 
 ## 4. scan2 rescue (signature-based, NO panel)  [TODO]
 Fresh dir; `scan2 -d <rescuedir> init`; `config --analysis rescue --rescue-target-fdr 0.01 --genome hg38

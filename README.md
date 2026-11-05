@@ -25,7 +25,9 @@ Each is documented in full — symptom, root cause, fix, verification — in **[
    pointed to by `scripts:` in `scan.yaml` (`fixes/integrate_tables.PATCHED.R`).
 4. **The config writer omits a key the R package reads.** `scan.yaml` had no `*_max_bulk_af`, so
    `compute.static.filters` hit `bulk.af <= NULL` → a data.table "zero length but not NULL" crash on every
-   cell. Fix = add `snv_max_bulk_af: 1` + `indel_max_bulk_af: 1` (the R default).
+   cell. Fix = add `snv_max_bulk_af: 0` + `indel_max_bulk_af: 0`. Use **0, not** the R fallback of 1: `1`
+   clears the crash but flags the genome-wide burden INVALID; `0` keeps it valid and gives the same PASS SNV
+   calls (GOTCHAS.md #5).
 5. **Reference + dbSNP specifics.** Align/call against the full `Homo_sapiens_assembly38.fasta` (ALT+HLA,
    3366 contigs — the BAMs' real ref), and give SCAN2 the **uncompressed** `.dbsnp138.vcf` (it needs a
    `.idx`, not the `.vcf.gz`'s `.tbi`).
